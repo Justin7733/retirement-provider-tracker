@@ -77,4 +77,4 @@ The database program is not in git. On a new computer, put the PostgreSQL 17 "bi
 - The company families are my own list and can be wrong or out of date.
 - 2024 can still change: the government refreshes these files as late and corrected filings arrive.
 - The S3 copy has run on a real AWS account (December 23, 2026): 8 files uploaded, then skipped as unchanged on the
-  next run. The database and the rest of the pipeline still run on one PC. The GitHub tests have not run on GitHub yet.
+  next run. The database and the rest of the pipeline still run on one PC. The tests run on GitHub after every change
