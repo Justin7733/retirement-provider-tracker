@@ -20,7 +20,8 @@ jobs:
         image: postgres:17
         env: {POSTGRES_USER: plans, POSTGRES_PASSWORD: test-only}
         ports: ["5432:5432"]
-        options: --health-cmd "pg_isready -U plans" --health-interval 5s --health-timeout 5s --health-retries 10
+        # The default 64 MB of shared memory is too small for parallel queries on the full data.
+        options: --shm-size 1g --health-cmd "pg_isready -U plans" --health-interval 5s --health-timeout 5s --health-retries 10
     env: {PGHOST: localhost, PGPORT: "5432", PGUSER: plans, PGPASSWORD: test-only}
     steps:
       - uses: actions/checkout@v4
@@ -32,7 +33,8 @@ jobs:
           psql -q -d plans -v ON_ERROR_STOP=1 -f sql/01_tables.sql
           psql -q -d plans -v ON_ERROR_STOP=1 -c "INSERT INTO raw.provider (form_year, ack_id, row_order) VALUES (1900, 'BAD ROW', '1')"
       - name: Download, load, check and publish
-        run: python pipeline.py
+        shell: bash                 # stops on a failure even though the output is piped
+        run: python pipeline.py 2>&1 | tee "$RUNNER_TEMP/run.log"
       - name: Open an alert if anything above failed
         if: failure()
         env:

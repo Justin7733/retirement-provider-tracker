@@ -6,11 +6,11 @@ if [ "${TEST:-}" = "true" ]; then title="Pipeline failed (planned test)"; fi
 
 checks=$(psql -d plans -X -At -c "SELECT '- ' || check_name || ': ' || problems || ' problem(s)' FROM etl.check_result
   WHERE severity = 'stop' AND NOT passed AND checked_at > now() - interval '1 hour' ORDER BY 1" 2>/dev/null || true)
-error=$(grep ' ERROR ' data/pipeline.log 2>/dev/null | tail -n 1 || true)
+error=$(grep -E 'ERROR:| ERROR ' "${RUNNER_TEMP:-/tmp}/run.log" 2>/dev/null | tail -n 3 || true)
 body="${error:-The run stopped before the pipeline could write to its log.}
 
 Failed checks:
-${checks:-- none recorded, so the problem came before the checks}
+${checks:-- none recorded, so the run stopped before the checks finished}
 
 Full log: $RUN"
 
