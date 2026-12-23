@@ -1,0 +1,42 @@
+name: weekly pipeline
+on:
+  schedule:
+    - cron: "17 13 * * 1"          # Mondays, 13:17 UTC (8:17 AM Eastern in winter)
+  workflow_dispatch:                # the "Run workflow" button
+    inputs:
+      break_it:
+        description: Add one bad row on purpose, to prove the alert works
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  issues: write                     # needed to open the alert
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env: {POSTGRES_USER: plans, POSTGRES_PASSWORD: test-only}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U plans" --health-interval 5s --health-timeout 5s --health-retries 10
+    env: {PGHOST: localhost, PGPORT: "5432", PGUSER: plans, PGPASSWORD: test-only}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Break it on purpose
+        if: ${{ inputs.break_it }}
+        run: |
+          psql -q -d plans -v ON_ERROR_STOP=1 -f sql/01_tables.sql
+          psql -q -d plans -v ON_ERROR_STOP=1 -c "INSERT INTO raw.provider (form_year, ack_id, row_order) VALUES (1900, 'BAD ROW', '1')"
+      - name: Download, load, check and publish
+        run: python pipeline.py
+      - name: Open an alert if anything above failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEST: ${{ inputs.break_it }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash tools/alert.sh
