@@ -1,0 +1,43 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Private storage for the Retirement Plan Provider Tracker's raw files
+Resources:
+  RawFiles:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      PublicAccessBlockConfiguration:
+        {BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true}
+      VersioningConfiguration: {Status: Enabled}   # a corrected government file never erases the old one
+  HttpsOnly:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref RawFiles
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Deny
+            Principal: "*"
+            Action: s3:*
+            Resource: [!GetAtt RawFiles.Arn, !Sub "${RawFiles.Arn}/*"]
+            Condition: {Bool: {"aws:SecureTransport": "false"}}
+  PipelineAccess:                                   # all the pipeline may do: list, read, add. No delete.
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      Description: Lets the tracker read and add raw files, nothing else
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action: s3:ListBucket
+            Resource: !GetAtt RawFiles.Arn
+            Condition: {StringLike: {"s3:prefix": "form5500/*"}}
+          - Effect: Allow
+            Action: [s3:GetObject, s3:PutObject]
+            Resource: !Sub "${RawFiles.Arn}/form5500/*"
+Outputs:
+  BucketName: {Value: !Ref RawFiles}
+  PolicyArn: {Value: !Ref PipelineAccess}

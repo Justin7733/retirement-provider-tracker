@@ -1,0 +1,25 @@
+family,name_pattern,why
+Empower,"^(EMPOWER|(FIRST )?GREAT WEST LIFE)",Great-West Life & Annuity renamed itself Empower
+Fidelity,"^(FIDELITY (INV|WORKPLACE|MANAGEMENT|INSTITUTIONAL|BROKERAGE|RETIREMENT)|FIDELITY$|FID INV|FID MGMT|FIDELITY MGMT|FIDELITY AND RESEARCH$|FMR$)",Many filing names for one firm
+Principal,"^PRINCIPAL( |$)(LIFE|FINANCIAL|TRUST|BANK|SECURITIES|CUSTODY|$)",Many filing names for one firm
+ADP,"^ADP( |$)",Many filing names for one firm
+John Hancock,"^JOHN HANCOCK",Many filing names for one firm
+Vanguard,"^VANGUARD",Many filing names for one firm
+Transamerica,"^TRANSAMERICA",Several insurance companies in one group
+The Standard,"^(STANCORP|STANDARD (INSURANCE|RETIREMENT))",Standard Insurance is part of StanCorp
+TIAA,"^(TIAA|TEACHERS INSURANCE AND ANNUI)",Many filing names for one firm
+Voya,"^VOYA",Several companies in one group
+Ascensus,"^(ASCENSUS|FUTUREPLAN|NEWPORT GROUP|NEWPORT RETIREMENT)",Newport and FuturePlan are Ascensus businesses
+T. Rowe Price,"^T ROWE",Many filing names for one firm
+Merrill,"^(MERRILL|BANK OF AMERICA)",Merrill is part of Bank of America
+Schwab,"^(CHARLES )?SCHWAB( |$)",Many filing names for one firm; not the law firm Schwabe
+OneAmerica,"^(ONEAMERICA|ONE AMERICA|AMERICAN UNITED LIFE)",American United Life is a OneAmerica company
+Paychex,"^PAYCHEX",Many filing names for one firm
+Capital Group,"^(CAPITAL GROUP|CAPITAL RESEARCH|AMERICAN FUNDS)",American Funds is run by Capital Group
+Mutual of America,"^MUTUAL OF AMERICA",Several companies in one group
+Nationwide,"^NATIONWIDE( |$)(FINANCIAL|LIFE|TRUST|RETIREMENT|INV|SECURITIES|FUND|INSURANCE|MUTUAL|$)",Several companies in one group; not Nationwide Planning Associates
+Lincoln,"^LINCOLN (NATIONAL|FINANCIAL|RETIREMENT|LIFE)",Several companies in one group
+Corebridge (VALIC),"^(VALIC( |$)|VARIABLE ANNUITY LIFE|COREBRIDGE)",VALIC is a Corebridge company; not Valicenti
+American Trust,"^(AMERICAN TRUST( RETIREMENT)?$|AT RETIREMENT SERVICES)",Same group
+Sentinel Group (MA),"^SENTINEL (BENEFITS? (GROUP|GOUP|AND FINANCIAL)|PENSION ADVISOR|PLAN ADVISOR|SECURITIES)",Wakefield MA; not Sentinel Pension in Louisiana
+Securian,"^(MINNESOTA LIFE|SECURIAN)",Minnesota Life is a Securian company
